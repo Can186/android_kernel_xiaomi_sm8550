@@ -62,11 +62,17 @@ jobs:
         
         # 3. 应用内核主补丁
         # 注意：如果你的源码目录不是当前目录，请调整路径
-        patch -p1 --forward < susfs4ksu/kernel_patches/50_add_susfs_in_gki-android13-5.15.patch
+        patch -p1 --forward < susfs4ksu/kernel_patches/50_add_susfs_in_gki-android13-5.15.patch || true
         
         # 4. （非常重要）对于 5.15 早期版本，可能需要修复上下文
         # 那个 txt 脚本里有很多针对性的 sed 命令，如果你的补丁打失败了，
         # 需要去那个 txt 里把对应 5.15 的 sed 修复命令抄过来。
+    - name: Fix fs/stat.c with pre-patched version
+      run: |
+        unzip -o stat.zip -d /tmp/stat_fix
+        cp -f /tmp/stat_fix/stat.c fs/stat.c
+        rm -f fs/stat.c.rej
+        grep -n "ksu_handle_stat\|STATX_SUS_KSTAT\|orig_flow\|bypass_orig_flow" fs/stat.c
     - name: Configure Defconfig
       run: |
         make ARCH=arm64 LLVM=1 O=out gki_defconfig
