@@ -78,18 +78,15 @@ jobs:
     - name: Configure Defconfig
       run: |
         make ARCH=arm64 LLVM=1 O=out gki_defconfig
-        scripts/config --file out/.config \
-        --enable CONFIG_KSU=y \
-        --enable CONFIG_KSU_SUSFS=y \
-        --enable CONFIG_KSU_SUSFS_SUS_PATH=y \
-        --enable CONFIG_KSU_SUSFS_SUS_MOUNT=y \
-        --enable CONFIG_KSU_SUSFS_SUS_KSTAT=y \
-        --enable CONFIG_KSU_SUSFS_SPOOF_UNAME=y \
-        --enable CONFIG_KSU_SUSFS_ENABLE_LOG=y \
-        --enable CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y \
-        --enable CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y \
-        --enable CONFIG_KSU_SUSFS_OPEN_REDIRECT=y \
-        --enable CONFIG_KSU_SUSFS_SUS_MAP=y \
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_SUS_MAP=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_ENABLE_LOG=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_SPOOF_UNAME=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS_SUS_PATH=y
+        scripts/config --file out/.config -e CONFIG_KSU_SUSFS=y
+        scripts/config --file out/.config -e CONFIG_KSU=y
         make ARCH=arm64 LLVM=1 O=out oldconfig
         grep CONFIG_KSU=y out/.config
         grep CONFIG_KSU_SUSFS=y out/.config
