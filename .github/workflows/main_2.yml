@@ -49,7 +49,7 @@ jobs:
         patch -p1 < 001.GKI-below-6.12-fix_sysvipc_kabi_6_7_8.patch
     - name: Integrate BakaSU into Kernel Source
       run: |
-        curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s builtin
+        
     - name: Apply SUSFS Kernel Patches
       working-directory: ${{ github.workspace }}
       run: |
@@ -76,9 +76,28 @@ jobs:
     - name: Configure Defconfig
       run: |
         make ARCH=arm64 LLVM=1 O=out gki_defconfig
-        ./scripts/config --file out/.config -e KPM
-        make ARCH=arm64 LLVM=1 O=out olddefconfig
-        grep "CONFIG_KPM" out/.config
+        --enable CONFIG_KSU=y \
+        --enable CONFIG_KSU_SUSFS=y \
+        --enable CONFIG_KSU_SUSFS_SUS_PATH=y \
+        --enable CONFIG_KSU_SUSFS_SUS_MOUNT=y \
+        --enable CONFIG_KSU_SUSFS_SUS_KSTAT=y \
+        --enable CONFIG_KSU_SUSFS_SPOOF_UNAME=y \
+        --enable CONFIG_KSU_SUSFS_ENABLE_LOG=y \
+        --enable CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y \
+        --enable CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y \
+        --enable CONFIG_KSU_SUSFS_OPEN_REDIRECT=y \
+        --enable CONFIG_KSU_SUSFS_SUS_MAP=y \
+        make ARCH=arm64 LLVM=1 O=out oldconfig
+        grep CONFIG_KSU=y out/.config
+        grep CONFIG_KSU_SUSFS=y out/.config
+        grep CONFIG_KSU_SUSFS_SUS_PATH=y out/.config
+        grep CONFIG_KSU_SUSFS_SPOOF_UNAME=y out/.config
+        grep CONFIG_KSU_SUSFS_ENABLE_LOG=y out/.config
+        grep CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y out/.config
+        grep CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y out/.config
+        grep CONFIG_KSU_SUSFS_OPEN_REDIRECT=y out/.config
+        grep CONFIG_KSU_SUSFS_SUS_MAP=y out/.config
+
 
     - name: Build Kernel
       run: |
