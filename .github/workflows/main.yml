@@ -91,7 +91,15 @@ jobs:
         --enable CONFIG_KSU_SUSFS_OPEN_REDIRECT=y \
         --enable CONFIG_KSU_SUSFS_SUS_MAP=y \
         make ARCH=arm64 LLVM=1 O=out oldconfig
-        
+        grep CONFIG_KSU=y out/.config
+        grep CONFIG_KSU_SUSFS=y out/.config
+        grep CONFIG_KSU_SUSFS_SUS_PATH=y out/.config
+        grep CONFIG_KSU_SUSFS_SPOOF_UNAME=y out/.config
+        grep CONFIG_KSU_SUSFS_ENABLE_LOG=y out/.config
+        grep CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y out/.config
+        grep CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y out/.config
+        grep CONFIG_KSU_SUSFS_OPEN_REDIRECT=y out/.config
+        grep CONFIG_KSU_SUSFS_SUS_MAP=y out/.config
 
     - name: Build Kernel
       run: |
